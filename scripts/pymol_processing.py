@@ -1,8 +1,11 @@
-from pymol import cmd
 import pymol
 import os
 import imageio_ffmpeg
 import shutil
+
+from pymol import cmd
+from pathlib import Path
+
 
 # Find FFmpeg
 ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
@@ -19,11 +22,13 @@ def open_pymol_file():
         pymol.finish_launching(['pymol', '-qc'])
 
         # File paths
-        file_path_mutation = r"C:\Users\isaro\Documents\bioinformatica_jaar_3\modelleren_kanker\mutatie-MD.gro"
-        file_path_wildtype = r"C:\Users\isaro\Documents\bioinformatica_jaar_3\modelleren_kanker\normaal-MD.gro"
+        data_path = Path("/commons/Themas/Thema10/MvK/Isa")
 
-        trajectory_mutation = r"C:\Users\isaro\Documents\bioinformatica_jaar_3\modelleren_kanker\mutatie-MD.xtc"
-        trajectory_wildtype = r"C:\Users\isaro\Documents\bioinformatica_jaar_3\modelleren_kanker\normaal-MD.xtc"
+        file_path_mutation = data_path / "mutatie-MD.gro"
+        file_path_wildtype = data_path / "normaal-MD.gro"
+
+        trajectory_mutation = data_path / "mutatie-MD.xtc"
+        trajectory_wildtype = data_path / "normaal-MD.xtc"
 
         # Load structures
         cmd.load(file_path_mutation, "mutation")
