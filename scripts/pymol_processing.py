@@ -6,14 +6,29 @@ import shutil
 from pymol import cmd
 from pathlib import Path
 
+def get_ffmpeg():
 
-# Find FFmpeg
-ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
-ffmpeg_exe = os.path.join(os.path.dirname(ffmpeg_path), "ffmpeg.exe")
+    # Find FFmpeg
+    ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = os.path.join(os.path.dirname(ffmpeg_path), "ffmpeg.exe")
 
-# Rename FFmpeg and add it to PATH
-shutil.copy2(ffmpeg_path, ffmpeg_exe)
-os.environ["PATH"] = os.path.dirname(ffmpeg_exe) + os.pathsep + os.environ["PATH"]
+    # Rename FFmpeg and add it to PATH -> I had some problems with ffmpeg so hopefully this will fix it
+    shutil.copy2(ffmpeg_path, ffmpeg_exe)
+    os.environ["PATH"] = os.path.dirname(ffmpeg_exe) + os.pathsep + os.environ["PATH"]
+
+
+def get_file_paths():
+
+    # File paths
+    data_path = Path("/commons/Themas/Thema10/MvK/Isa")
+
+    file_path_mutation = data_path / "mutatie-MD.gro"
+    file_path_wildtype = data_path / "normaal-MD.gro"
+
+    trajectory_mutation = data_path / "mutatie-MD.xtc"
+    trajectory_wildtype = data_path / "normaal-MD.xtc"
+
+    return file_path_mutation, file_path_wildtype, trajectory_mutation, trajectory_wildtype
 
 def open_pymol_file():
 
